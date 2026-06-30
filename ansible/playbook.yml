@@ -1,0 +1,30 @@
+---
+- name: Provisionar ambiente Projeto Korp
+  hosts: local
+  gather_facts: false
+
+  tasks:
+
+    - name: Verificar versão do Docker
+      command: docker --version
+
+    - name: Executar Docker Compose
+      command: docker compose up --build -d
+      args:
+        chdir: /mnt/c/Users/giull/Desktop/http-server-projeto-korp
+
+    - name: Verificar containers
+      command: docker ps
+      register: containers
+
+    - name: Exibir containers
+      debug:
+        var: containers.stdout
+
+    - name: Validar endpoint da aplicação
+      command: curl http://localhost:80/projeto-korp
+      register: response
+
+    - name: Exibir resposta da aplicação
+      debug:
+        var: response.stdout    
